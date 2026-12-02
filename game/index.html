@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sable Ridge Circuit — Top-Down Racer</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="720"></canvas>
+  <div id="hud" class="hidden">
+    <div id="hud-left">
+      <div class="hud-box"><span class="hud-label">Lap</span><span id="lap">1/3</span></div>
+      <div class="hud-box"><span class="hud-label">Position</span><span id="pos">4th</span></div>
+      <div class="hud-box"><span class="hud-label">Time</span><span id="time">0:00.0</span></div>
+    </div>
+    <div id="hud-right">
+      <div class="hud-box speed"><span id="speed">0</span><span class="hud-unit">km/h</span></div>
+      <div class="hud-box"><span class="hud-label">Last lap</span><span id="lastlap">--:--.-</span></div>
+      <div class="hud-box"><span class="hud-label">Best lap</span><span id="bestlap">--:--.-</span></div>
+    </div>
+    <canvas id="minimap" width="220" height="150"></canvas>
+    <div id="toast"></div>
+  </div>
+  <div id="countdown" class="hidden"></div>
+  <div id="title">
+    <p class="kicker">Sable Ridge Circuit</p>
+    <h1>Emberline GP</h1>
+    <p class="tagline">Three laps. Four cars. One ridge road that bites back.</p>
+    <div class="controls">
+      <div><kbd>&uarr;</kbd><kbd>&darr;</kbd> throttle / brake</div>
+      <div><kbd>&larr;</kbd><kbd>&rarr;</kbd> steer</div>
+      <div><kbd>Space</kbd> handbrake</div>
+      <div><kbd>P</kbd> pause &nbsp; <kbd>R</kbd> restart</div>
+    </div>
+    <button id="start-btn" type="button">Start race</button>
+    <p class="fine">WASD works too. Beat the field and set the fastest lap.</p>
+  </div>
+  <div id="results" class="hidden">
+    <p class="kicker">Race complete</p>
+    <h2 id="result-title">You finished 1st</h2>
+    <p id="result-detail"></p>
+    <button id="again-btn" type="button">Race again</button>
+  </div>
+  <div id="pause" class="hidden">
+    <h2>Paused</h2>
+    <p>Press P to resume, or R to restart.</p>
+  </div>
+</div>
+<script src="track.js"></script>
+<script src="audio.js"></script>
+<script src="race.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

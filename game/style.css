@@ -1,0 +1,203 @@
+/* Hallmark stamp: theme Emberline (custom, by build) · genre playful · tokens below */
+:root {
+  --ink: #f4efe6;
+  --ink-dim: #cfc8b8;
+  --panel: rgba(16, 20, 18, 0.82);
+  --panel-line: rgba(244, 239, 230, 0.22);
+  --accent: #e8542f;
+  --accent-soft: #f2a541;
+  --good: #7ec850;
+  --danger: #e5484d;
+  --face-ui: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  --face-num: "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --radius: 10px;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow-x: clip;
+  background: #10140f;
+  color: var(--ink);
+  font-family: var(--face-ui);
+}
+
+#stage {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+#game {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hidden { display: none !important; }
+
+#hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+#hud-left {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  display: flex;
+  gap: 8px;
+}
+
+#hud-right {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.hud-box {
+  background: var(--panel);
+  border: 1px solid var(--panel-line);
+  border-radius: var(--radius);
+  padding: 8px 12px;
+  min-width: 74px;
+  text-align: center;
+  backdrop-filter: blur(2px);
+}
+
+.hud-box .hud-label {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--ink-dim);
+}
+
+.hud-box span:not(.hud-label) {
+  font-family: var(--face-num);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.hud-box.speed {
+  background: var(--accent);
+  border-color: var(--accent);
+  min-width: 110px;
+}
+
+.hud-box.speed span:not(.hud-unit) { font-size: 34px; }
+.hud-box.speed .hud-unit { font-size: 13px; font-weight: 400; }
+
+#minimap {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  background: var(--panel);
+  border: 1px solid var(--panel-line);
+  border-radius: var(--radius);
+}
+
+#toast {
+  position: absolute;
+  left: 50%;
+  bottom: 18%;
+  transform: translateX(-50%);
+  font-family: var(--face-num);
+  font-size: 44px;
+  font-weight: 800;
+  color: var(--accent-soft);
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.6);
+  opacity: 0;
+}
+
+#toast.show { opacity: 1; }
+
+#countdown {
+  position: absolute;
+  left: 50%;
+  top: 38%;
+  transform: translate(-50%, -50%);
+  font-family: var(--face-num);
+  font-size: 120px;
+  font-weight: 800;
+  color: var(--ink);
+  text-shadow: 0 4px 0 rgba(0, 0, 0, 0.55);
+}
+
+#title, #results, #pause {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: rgba(10, 14, 11, 0.55);
+  padding: 24px;
+}
+
+.kicker {
+  margin: 0 0 6px;
+  font-size: 15px;
+  color: var(--accent-soft);
+}
+
+#title h1, #results h2 {
+  margin: 0 0 10px;
+  font-family: var(--face-num);
+  font-size: 64px;
+  font-weight: 800;
+  line-height: 1;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+.tagline { margin: 0 0 22px; font-size: 18px; color: var(--ink-dim); }
+
+.controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 26px;
+  margin-bottom: 26px;
+  font-size: 15px;
+  text-align: left;
+}
+
+kbd {
+  background: var(--panel);
+  border: 1px solid var(--panel-line);
+  border-bottom-width: 3px;
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-family: var(--face-num);
+  font-size: 14px;
+}
+
+button {
+  font-family: var(--face-ui);
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 12px 34px;
+  cursor: pointer;
+}
+
+button:hover { background: #f2663f; }
+button:focus-visible { outline: 3px solid var(--accent-soft); outline-offset: 2px; }
+
+.fine { margin-top: 16px; font-size: 13px; color: var(--ink-dim); }
+#result-detail { font-size: 18px; color: var(--ink-dim); margin: 0 0 22px; }
+#pause h2 { font-size: 48px; margin: 0 0 8px; }
+#pause p { color: var(--ink-dim); }
+
+@media (prefers-reduced-motion: reduce) {
+  #toast { transition: none; }
+}
